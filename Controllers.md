@@ -22,11 +22,14 @@ export class MyController {
         });
     }
 }
+angular.module('app').controller('myController ', MyController);
 ```
 
 There are a few things to note here.
 
 First, the constructor of the class defines what dependencies the controller has.  Angular injects these dependencies into your controller when the controller is instantiated.
+
+Second, when registering your controller with a module, because TypeScript classes compile to functions, all that is required is passing in the name of the class.
 
 If you would like to give your dependencies names that do not match their registered names, you can include a `static $inject` property, setting it to an array of `string`s, specifying the dependency identifiers.
 
@@ -57,7 +60,7 @@ export class MyController {
 
 I've avoided using `$scope` in these examples, for many reasons, but primarily because `this.myVar` is a bit more succinct than `this.$scope['something']`.
 
-###Strongly Typed Scope
+###Strongly Typed `$scope`
 When using `$scope` in controller classes, there is no way to know the type of the variables being accessed.  A way around this is to define a custom scope that implements `angular.IScope`.
 
 ```ts
