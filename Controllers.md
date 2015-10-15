@@ -29,7 +29,15 @@ First, the constructor of the class defines what dependencies the controller has
 
 If you would like to give your dependencies names that do not match their registered names, you can include a `static $inject` property, setting it to an array of `string`s, specifying the dependency identifiers.
 
-> (more to come)
+> Note that this structure requires the use of the "controller as" syntax in your views.  More on that later.
+
+##Class Scope Modifiers and Controllers
+Because members in TypeScript classes are public by default, it is not necessary to specify the `public` modifier for members that need to be accessed in the view.  However, specifying members as `private` **will** prevent Angular from accessing those members.  There is no inherent benefit to a private member in a controller class, but if you notice a value in your view seems missing, this may be the culprit.
+
+##Arrow Syntax and Scope
+One of TypeScript's nice features is the ES6-style "arrow syntax" for functions.  Understanding the scope implications of this syntax vs using vanilla `function`s is critical when using TypeScript to define Angular objects.  Depending on the surrounding scope, you may find that using the `function` keyword instead of the arrow syntax will cause odd scope issues, including having `this` set to the `Window` object.
+
+Despite these potential problems, as long as you stick to the arrow syntax anywhere inside a class, you'll be just fine.
 
 ##TypeScript, `$scope`, and "Controller As"
 Due to the differences between using `$scope` and the "controller as" syntax, the code and descriptions here are assuming you are using the "controller as" syntax.  However, using `$scope` changes this very little.  In order to utilize `$scope` in these examples, simply pass it in as a dependency, and refer to it within the class via the `this` keyword.
@@ -60,3 +68,7 @@ constructor(private scope: IMyControllerScope) { }
 ```
 
 This approach will allow you to define the types of the items in `$scope`, refer to them with the dot operator and have TypeScript enforce the type rules for those members.
+
+#####Further Reading:
+Controllers in the [Angular Docs](https://docs.angularjs.org/guide/controller)
+Classes in the [TypeScript Docs](http://www.typescriptlang.org/Handbook#classes)
