@@ -9,10 +9,11 @@ export class MyController {
     public static $inject = ['myService'];
 
     public myData: any[];
-    public message = "Hello, World!";
+    public hello = "Hello";
+    public message: string;
 
     constructor(private mySvc: IMyService) {
-
+        this.message = hello + ", World!";
     }
 
     public getData() : any[] {
@@ -67,8 +68,8 @@ interface IMyControllerScope implements angular.IScope {
 constructor(private scope: IMyControllerScope) { }
 ```
 
-This approach will allow you to define the types of the items in `$scope`, refer to them with the dot operator and have TypeScript enforce the type rules for those members.
+This approach will allow you to define the types of the items in `$scope`, refer to them with the dot operator, and have TypeScript enforce the type rules for those members.
 
 #####Further Reading:
-Controllers in the [Angular Docs](https://docs.angularjs.org/guide/controller)
-Classes in the [TypeScript Docs](http://www.typescriptlang.org/Handbook#classes)
+- Controllers in the [Angular Docs](https://docs.angularjs.org/guide/controller)
+- Classes in the [TypeScript Docs](http://www.typescriptlang.org/Handbook#classes)
