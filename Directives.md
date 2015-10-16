@@ -25,7 +25,7 @@ angular.module('app').directive('addClass', AddClassDirective.factory());
 ```
 
 ##Dependency Injection
-In order to cleanly supply Dependency Injection to a TypeScript defined directive, first define `static factory()` function, which is what to pass to the module's `directive()` function.  The `directive` variable in the example below is defining the function accepting the the injected dependencies.  You may define a `$inject` value on that function for safe minification.
+In order to cleanly supply Dependency Injection to a TypeScript defined directive, first define a `static factory()` function, which is what to pass to the module's `directive()` function.  The `directive` variable in the example below is defining the function accepting the the injected dependencies.  You may define an `$inject` value on that function for safe minification.
 
 ```ts
 static factory() {
@@ -33,7 +33,7 @@ static factory() {
         return new MyComplexDirective(dataSvc);
     };
     directive.$inject = ['dataService'];
-        return directive;
+    return directive;
 }
 ```
 
@@ -43,7 +43,7 @@ To define a custom scope for your directive, first define an interface with the 
 
 ```ts
 interface IAddClassScope extends angular.IScope {
-	list: string;
+    list: string;
 }
 ```
 
@@ -51,6 +51,6 @@ Then declare the first argument of the directive's `link()` function as being of
 
 ```ts
 public link: angular.IDirectiveLinkFn = (scope: IAddClassScope, element: angular.IAugmentedJQuery, attrs: angular.IAttributes) => {
-		element.addClass(scope.list);
+    element.addClass(scope.list);
 }
 ```
