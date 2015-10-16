@@ -41,6 +41,20 @@ Because members in TypeScript classes are public by default, it is not necessary
 ##Arrow Syntax and Scope
 One of TypeScript's nice features is the ES6-style "arrow syntax" for functions.  Understanding the scope implications of this syntax vs using vanilla `function`s is critical when using TypeScript to define Angular objects.  Depending on the surrounding scope, you may find that using the `function` keyword instead of the arrow syntax will cause odd scope issues, including having `this` set to the `Window` object.
 
+```ts
+class Foo
+    private bar() {
+        this.dataService.getData().then(data => {
+            // `this` is this instance
+            this.data = data;
+    });
+    private wrong() {
+        this.dataService.getData().then(function(data) {
+            // `this` is Window!
+        });
+    }
+}
+```
 Despite these potential problems, as long as you stick to the arrow syntax anywhere inside a class, you'll be just fine.
 
 ##TypeScript, `$scope`, and "Controller As"
